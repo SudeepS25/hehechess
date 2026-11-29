@@ -1,0 +1,394 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #161512;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+  min-height: 60px;
+  background: #262421;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #393630;
+  flex-shrink: 0;
+}
+
+.navbar h1 {
+  color: #81b64c;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.engine-status {
+  color: #81b64c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.new-game-button {
+  background: transparent;
+  color: white;
+  border: 1px solid #555;
+  padding: 7px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.new-game-button:hover {
+  background: #393630;
+}
+
+/* MAIN LAYOUT */
+.analyzer-container {
+  display: flex;
+  flex: 1;
+  padding: 20px;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  align-items: flex-start;
+}
+
+/* BOARD SECTION */
+.board-section {
+  flex: 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* BOARD AND EVALUATION BAR */
+.board-with-evaluation {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.board-area {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.board-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+/* VERTICAL EVALUATION BAR */
+.win-rate-container.vertical {
+  width: 18px;
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  background: #161512;
+  border: 1px solid #393630;
+  border-radius: 5px;
+  margin: 0;
+}
+
+.win-rate-container.vertical .win-rate-white {
+  width: 100%;
+  flex-shrink: 0;
+  background: #f0d9b5;
+  transition: height 0.3s ease;
+}
+
+.win-rate-container.vertical .win-rate-black {
+  width: 100%;
+  flex-shrink: 0;
+  background: #b58863;
+  transition: height 0.3s ease;
+}
+
+/* BOARD CONTROLS */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  width: 100%;
+  max-width: 620px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: #393630;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.controls button:hover {
+  background: #4a4640;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* SIDEBAR */
+.sidebar-section {
+  flex: 1;
+  min-width: 0;
+  background: #262421;
+  border: 1px solid #393630;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+
+/* ENGINE PANEL */
+.engine-panel {
+  background: #191815;
+  border: 1px solid #393630;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.engine-panel h3 {
+  color: #81b64c;
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.engine-line {
+  font-family: monospace;
+  font-size: 14px;
+  color: #f0d9b5;
+  word-wrap: break-word;
+}
+
+.engine-info {
+  font-size: 13px;
+  color: #aaa69e;
+  margin-top: 5px;
+}
+
+/* CANDIDATE MOVES */
+.candidate-section {
+  margin-top: 15px;
+}
+
+.candidate-move {
+  font-size: 13px;
+  color: #d0cec8;
+  margin-top: 7px;
+}
+
+/* CHECKMATE AND DRAW */
+.checkmate-message {
+  background: #3b2020;
+  border: 1px solid #e05252;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: #ff7777;
+  font-weight: bold;
+}
+
+.checkmate-message div {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.draw-message {
+  background: #393630;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  color: #f0d9b5;
+  font-weight: bold;
+}
+
+/* MOVE LIST */
+.move-list-heading {
+  margin-bottom: 15px;
+  color: #aaa69e;
+  font-size: 14px;
+}
+
+.move-list {
+  flex: 1;
+  overflow-y: auto;
+  background: #191815;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.move-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.move-list::-webkit-scrollbar-track {
+  background: #191815;
+}
+
+.move-list::-webkit-scrollbar-thumb {
+  background: #454139;
+  border-radius: 3px;
+}
+
+.move-row {
+  display: flex;
+  padding: 6px 8px;
+  border-bottom: 1px solid #2a2825;
+  font-size: 14px;
+}
+
+.move-number {
+  color: #77736c;
+  width: 35px;
+  font-weight: 600;
+}
+
+.move-san {
+  flex: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.move-san:hover {
+  background: #393630;
+}
+
+.move-san.active {
+  background: #81b64c;
+  color: white;
+  font-weight: bold;
+}
+
+/* UPLOAD SCREEN */
+.upload-screen {
+  max-width: 600px;
+  width: calc(100% - 30px);
+  margin: 50px auto;
+  background: #262421;
+  border: 1px solid #393630;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+.upload-screen h2 {
+  margin-bottom: 12px;
+}
+
+.upload-description {
+  color: #aaa69e;
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  background: #191815;
+  color: white;
+  border: 1px solid #454139;
+  border-radius: 8px;
+  padding: 15px;
+  resize: vertical;
+  font-family: monospace;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+textarea:focus {
+  border-color: #81b64c;
+}
+
+.analyze-button {
+  width: 100%;
+  background: #81b64c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.analyze-button:hover {
+  background: #96c75e;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .analyzer-container {
+    flex-direction: column;
+  }
+
+  .board-section,
+  .sidebar-section {
+    width: 100%;
+  }
+
+  .board-with-evaluation {
+    max-width: 600px;
+  }
+
+  .sidebar-section {
+    max-height: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .analyzer-container {
+    padding: 12px;
+    gap: 15px;
+  }
+
+  .board-with-evaluation {
+    gap: 7px;
+  }
+
+  .win-rate-container.vertical {
+    width: 13px;
+  }
+
+  .controls button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .upload-screen {
+    padding: 25px 18px;
+  }
+}
